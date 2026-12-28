@@ -1,0 +1,20 @@
+name: Upgrade Risk Check
+
+on:
+  pull_request:
+    paths:
+      - "**/requirements*.txt"
+      - "**/pyproject.toml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  upgrade-risk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: KapalaBintang/FORE@main
